@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Assine o Cheque</title>
+  <style>
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      margin: 0;
+      background: #f8f8f8;
+      font-family: Arial, sans-serif;
+    }
+    .cheque {
+      width: 300px;
+      height: 150px;
+      border: 2px solid #000;
+      border-radius: 10px;
+      background: white;
+      padding: 15px;
+      box-shadow: 2px 2px 10px rgba(0,0,0,0.2);
+      position: relative;
+    }
+    .valor {
+      position: absolute;
+      top: 15px;
+      right: 15px;
+      font-size: 16px;
+      font-weight: bold;
+    }
+    canvas {
+      border: 1px solid #ccc;
+      margin-top: 40px;
+      cursor: crosshair;
+      touch-action: none; /* importante para evitar rolagem durante assinatura no celular */
+    }
+    button {
+      margin-top: 15px;
+      padding: 10px 20px;
+      background: #007BFF;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      font-size: 16px;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="cheque">
+    <div class="valor">R$ 1.000.000.000,00</div>
+    <p>Assine seu nome lá embaixo. [é pra tipo desenhar seu nome na barrinha retangular embaixo ]</p>
+  </div>
+  <canvas id="assinatura" width="280" height="80"></canvas>
+  <button onclick="assinar()">Assinar</button>
+
+  <script>
+    const canvas = document.getElementById('assinatura');
+    const ctx = canvas.getContext('2d');
+    let desenhando = false;
+
+    function getPos(e) {
+      const rect = canvas.getBoundingClientRect();
+      if (e.touches) {
+        return {
+          x: e.touches[0].clientX - rect.left,
+          y: e.touches[0].clientY - rect.top
+        };
+      } else {
+        return {
+          x: e.clientX - rect.left,
+          y: e.clientY - rect.top
+        };
+      }
+    }
+
+    function iniciarDesenho(e) {
+      desenhando = true;
+      desenhar(e); // começar imediatamente ao tocar/clicar
+    }
+
+    function pararDesenho() {
+      desenhando = false;
+      ctx.beginPath(); // evita linhas quebradas
+    }
+
+    function desenhar(e) {
+      if (!desenhando) return;
+      const pos = getPos(e);
+      ctx.lineWidth = 2;
+      ctx.lineCap = 'round';
+      ctx.strokeStyle = '#000';
+      ctx.lineTo(pos.x, pos.y);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(pos.x, pos.y);
+    }
+
+    // Eventos mouse
+    canvas.addEventListener('mousedown', iniciarDesenho);
+    canvas.addEventListener('mouseup', pararDesenho);
+    canvas.addEventListener('mousemove', desenhar);
+
+    // Eventos touch
+    canvas.addEventListener('touchstart', iniciarDesenho);
+    canvas.addEventListener('touchend', pararDesenho);
+    canvas.addEventListener('touchmove', (e) => {
+      e.preventDefault();
+      desenhar(e);
+    });
+
+    function assinar() {
+      window.location.href = 'destino.html';
+    }
+  </script>
+</body>
+</html>

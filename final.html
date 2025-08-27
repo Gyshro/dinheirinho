@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Final</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #111;
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 100vh;
+      text-align: center;
+    }
+    #container {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+    }
+    img {
+      width: 300px;
+      max-width: 80%;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+    }
+    #final-img {
+      margin-top: 30px;
+      opacity: 0;
+      transition: opacity 2s ease-in-out;
+    }
+    #texto {
+      font-size: 1.2rem;
+      margin: 20px;
+      max-width: 700px;
+      line-height: 1.6;
+      white-space: pre-wrap;
+      min-height: 100px;
+    }
+    button {
+      padding: 10px 20px;
+      font-size: 1.2rem;
+      background-color: #444;
+      color: #fff;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-bottom: 20px;
+    }
+    button:hover {
+      background-color: #666;
+    }
+  </style>
+</head>
+<body>
+
+  <button id="startBtn">OK</button>
+
+  <div id="container">
+    <img id="imagem-inicial" src="Panico😭.jpg" alt="Imagem Inicial">
+    <div id="texto"></div>
+    <img id="final-img" src="murango.jpg" alt="Imagem Final">
+  </div>
+
+  <audio id="musica" src="musique.mp3"></audio>
+
+  <script>
+    const startBtn = document.getElementById('startBtn');
+    const container = document.getElementById('container');
+    const musica = document.getElementById('musica');
+    const textoDiv = document.getElementById('texto');
+    const imagemInicial = document.getElementById('imagem-inicial');
+    const imagemFinal = document.getElementById('final-img');
+
+    const textoCompleto = `Talvez você veja dinheiro como meta, barras de ouro como ostento, talvez você queira simplesmente um pix no meio de uma semana conturbada, talvez férias novamente sem ter que fazer absolutamente nada enquanto você fica fazendo comidas dignas de receita de Palmirinha. Mas sendo bem direto, você é imprescindível. Você é esplêndida, você é linda, você é inteligente, você é mais que uma escolha. Você vai realizar seus sonhos, é extraordinária, é incrível, é suficiente, é corajosa, o soneto de seus risos e até o chiado do seu pulmão depois de dar uma gargalhada, ou até lágrimas sutis de bocejo ou desse riso são valiosíssimas e inesquecíveis. Porque? Porque você é tão valiosa que a riqueza em papel não compõe ou substitui.
+
+Muito penso que a vida tenta colocar preço em tudo, mas há pessoas que carregam um valor que nunca caberá em cifras. O simples amanhecer radiante vendo você perto, com aquelas imagens em que você tá com uma escova de dente ou só com o rosto de sono de sempre, tem um valor. A sua dedicação de sempre, tem um valor, as suas marmotas fazendo carinha de labubu, tem valor. Você tem um valor imensurável pelo qual nem mesmo o PIB juntado da China, Índia, Brasil e EUA podem suprir juntos, e dos quais nem mesmo os maiores bilionários poderiam comprar, por mais que talvez nem você mesma acredite nisso. E você ainda me pergunta o porque eu facilmente pagaria por uma de suas ideias, de sua escrita e de sua exímia criatividade? Você é o valioso pelo qual muitos vikings estariam procurando em eras passadas, daquilo que uma tempestade inteira não faria diferença portanto que tivesse esse tesouro em mãos. A biblioteca de Alexandria também não resguarda a riqueza que essas meras palavras enaltecem a você, pois caso a recuperassem ainda não totalizaria seu valor.
+
+É a partir disso que eu cito que o seu valor não estaria em um cheque assinado em dinheiro, e por mais que você na maioria das vezes desacredite existe sim esse valor inteiro em você. Não por amor, mas por quem você é, pelo o que você exala ser, e a todo momento parece que cada palavra nunca é o suficiente pra te descrever.
+E é a partir disso que eu cito que o seu valor não estaria em um cheque assinado em dinheiro. e por mais que você, na maioria das vezes, desacredite, existe sim esse valor inteiro em você. não por amor, não por carência, mas porque você é uma história inteira por si só como se fosse a de um século perdido, uma fortuna que não cabe em contratos, uma raridade que o mundo insiste em tentar traduzir de alguma forma mas nunca consegue. E a cada dia que passa, eu tenho mais certeza de que não existe cifra que chegue perto do que significa ter você, assim mesmo do jeito que é, sem precisar provar nada para ser tanto do qual eu te descrevo tanto.`;
+
+    startBtn.addEventListener('click', () => {
+      startBtn.style.display = 'none';
+      container.style.display = 'flex';
+      musica.play();
+      imagemInicial.style.opacity = 1;
+      digitarTexto(textoCompleto, textoDiv, () => {
+        imagemFinal.style.opacity = 1;
+      });
+    });
+
+    function digitarTexto(texto, elemento, callback) {
+      let i = 0;
+      function digitar() {
+        if (i < texto.length) {
+          elemento.textContent += texto.charAt(i);
+          i++;
+          setTimeout(digitar, 50); // Velocidade de digitação (50ms por caractere)
+        } else if (callback) {
+          callback();
+        }
+      }
+      digitar();
+    }
+  </script>
+
+</body>
+</html>

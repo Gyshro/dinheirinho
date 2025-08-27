@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <title>Simulação Pix</title>
+  <style>
+    body {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      flex-direction: column;
+      font-family: Arial, sans-serif;
+      background-color: #f0f0f0;
+      overflow: hidden;
+      position: relative;
+    }
+
+    #celular {
+      width: 250px;
+      height: auto;
+      margin-bottom: 20px;
+      transition: opacity 1s ease;
+      z-index: 1;
+    }
+
+    #mensagem {
+      font-size: 24px;
+      font-weight: bold;
+      color: green;
+      margin-bottom: 20px;
+      opacity: 0;
+      transition: opacity 1s ease;
+      z-index: 1;
+    }
+
+    #okBtn {
+      padding: 10px 20px;
+      font-size: 16px;
+      border: none;
+      border-radius: 8px;
+      background-color: green;
+      color: white;
+      cursor: pointer;
+      opacity: 0;
+      transition: opacity 1s ease;
+      z-index: 1;
+    }
+
+    #okBtn:hover {
+      background-color: darkgreen;
+    }
+
+    .dinheiro {
+      position: absolute;
+      top: -50px;
+      width: 40px;
+      height: auto;
+      user-select: none;
+      pointer-events: none;
+      animation: cair 3s linear forwards;
+    }
+
+    @keyframes cair {
+      to {
+        transform: translateY(110vh) rotate(360deg);
+        opacity: 0;
+      }
+    }
+  </style>
+</head>
+<body>
+  <img id="celular" src="pix.jpg" alt="Celular">
+  <div id="mensagem">Chegou o Pix!</div>
+  <button id="okBtn">Ok</button>
+
+  <script>
+    const okBtn = document.getElementById("okBtn");
+
+    setTimeout(() => {
+      document.getElementById("celular").src = "pix.jpg";
+      document.getElementById("mensagem").style.opacity = 1;
+      okBtn.style.opacity = 1;
+    }, 2000);
+
+    okBtn.addEventListener("click", () => {
+      iniciarChuvaDeDinheiro();
+
+      setTimeout(() => {
+        window.location.href = 'mensagem.html';
+      }, 4000); // 4 segundos de chuva antes de redirecionar
+    });
+
+    function iniciarChuvaDeDinheiro() {
+      for (let i = 0; i < 30; i++) { // quantidade de notas
+        const nota = document.createElement("img");
+        nota.src = "dinheiro.png"; // coloque sua imagem de dinheiro aqui
+        nota.classList.add("dinheiro");
+        nota.style.left = Math.random() * window.innerWidth + "px";
+        nota.style.animationDelay = Math.random() * 2 + "s";
+        document.body.appendChild(nota);
+
+        setTimeout(() => nota.remove(), 5000);
+      }
+    }
+  </script>
+</body>
+</html>

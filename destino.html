@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Destino</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      text-align: center;
+      padding: 20px;
+      background-color: #f9f9f9;
+    }
+
+    img {
+      max-width: 200px;
+      margin-top: 20px;
+      opacity: 0;
+      transition: opacity 2s ease-in;
+    }
+
+    .fade-in {
+      opacity: 1 !important;
+    }
+
+    .typing {
+      font-size: 18px;
+      margin: 20px 0;
+      white-space: pre-wrap;
+      overflow: hidden;
+      border-right: 2px solid black;
+      width: 0;
+      animation: typing 4s steps(40, end) forwards, blink 0.8s step-end infinite;
+    }
+
+    @keyframes typing {
+      from { width: 0; }
+      to { width: 100%; }
+    }
+
+    @keyframes blink {
+      50% { border-color: transparent; }
+    }
+
+    button {
+      margin-top: 30px;
+      padding: 12px 20px;
+      font-size: 16px;
+      border: none;
+      background-color: #007BFF;
+      color: white;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: background-color 0.3s;
+    }
+
+    button:hover {
+      background-color: #0056b3;
+    }
+  </style>
+</head>
+<body>
+
+  <h1>Destino</h1>
+
+  <!-- Imagem no topo -->
+  <img src="imagem-topo.png" alt="Imagem de topo">
+
+  <!-- Texto de digitação -->
+  <div id="typing-text" class="typing"></div>
+
+  <!-- Imagem que aparece com fade-in -->
+  <img id="fade-image" src="cat.jpg" alt="Imagem surpresa">
+
+  <!-- Botão para ir para final.html -->
+  <br>
+  <button onclick="window.location.href='final.html'">Prossiga</button>
+
+  <script>
+    const text = `Você vai ganhar em breve!\n\nVocê deve tá se perguntando: "cadê o meu pixxx? :[" tentando entender.\n\nPois na verdade você acaba de assinar um contrato que diz sobre as riquezas de você.\n\nE que... nenhum desse dinheiro, na verdade é de papel.`;
+
+    const typingElement = document.getElementById('typing-text');
+    let index = 0;
+
+    function typeText() {
+      if (index < text.length) {
+        typingElement.textContent += text.charAt(index);
+        index++;
+        setTimeout(typeText, 40);
+      } else {
+        document.getElementById('fade-image').classList.add('fade-in');
+      }
+    }
+
+    typeText();
+  </script>
+
+</body>
+</html>
